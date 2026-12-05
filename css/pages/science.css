@@ -305,6 +305,13 @@
   z-index: 0;
 }
 
+.apod-hero-media .apod-thumbnail-link{
+  position: absolute;
+  inset-block-end: 12px;
+  inset-inline-end: 12px;
+  z-index: 3;
+}
+
 .apod-hero-media .apod-media-embed,
 .apod-media .apod-media-embed{
   width: 100%;
