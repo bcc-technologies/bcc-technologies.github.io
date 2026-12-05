@@ -1,6 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
-import { fileURLToPath } from "url";
+import { fileURLToPath, pathToFileURL } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -231,17 +231,74 @@ async function fetchArxiv(previous) {
   };
 }
 
-async function fetchApod() {
-  const apiKey = process.env.NASA_API_KEY || "DEMO_KEY";
-  if (apiKey === "DEMO_KEY") warn("NASA_API_KEY secret is empty; using DEMO_KEY (heavily rate-limited).");
-  const url = `https://api.nasa.gov/planetary/apod?api_key=${apiKey}`;
-  const res = await fetchWithRetry(url, {}, { label: "NASA APOD" });
-  const item = await res.json();
+const APOD_BASIC_URL = "https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1";
 
+function apodHttpsUrl(value) {
+  if (typeof value !== "string") return null;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password ? url : null;
+  } catch {
+    return null;
+  }
+}
+
+function apodPlainText(value) {
+  if (typeof value !== "string") return "";
+  const entities = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“", hellip: "…" };
+  return value
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "")
+    .replace(/<\/?(?:br|p|div|li)\b[^>]*>/gi, " ")
+    .replace(/<[^>]+>/g, "")
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (original, code) => {
+      if (!code.startsWith("#")) return Object.hasOwn(entities, code) ? entities[code] : original;
+      const hex = code[1]?.toLowerCase() === "x";
+      const value = Number.parseInt(code.slice(hex ? 2 : 1), hex ? 16 : 10);
+      return value > 0 && value <= 0x10ffff && !(value >= 0xd800 && value <= 0xdfff)
+        ? String.fromCodePoint(value) : original;
+    })
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeApod(payload) {
+  const entry = Array.isArray(payload) ? payload[0]?.meta ?? payload[0] : null;
+  const { date, media_type, permalink, url, hdurl } = entry || {};
+  const title = apodPlainText(entry?.title);
+  const explanation = apodPlainText(entry?.explanation).replace(/^Explanation:\s*/i, "");
+  const article = apodHttpsUrl(permalink || url);
+  const image = apodHttpsUrl(hdurl);
+  const hasImage = image && image.href !== article?.href && !/nasa[-_]?logo/i.test(image.pathname);
+  const dateObject = new Date(date);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(dateObject.getTime())
+      || dateObject.toISOString().slice(0, 10) !== date || date > new Date().toISOString().slice(0, 10)
+      || !title || /^NASA Science$/i.test(title) || !explanation
+      || article?.hostname !== "science.nasa.gov" || article.pathname === "/"
+      || !["image", "video", "iframe"].includes(media_type)
+      || (media_type === "image" && !hasImage)) {
+    throw new Error("NASA APOD Basic returned an invalid entry");
+  }
   return {
-    updatedAt: new Date().toISOString(),
-    item
+    date, title, explanation, media_type,
+    permalink: article.href,
+    imageUrl: hasImage ? image.href : null
   };
+}
+
+export async function refreshApodCache(file, request = fetchWithRetry) {
+  const response = await request(APOD_BASIC_URL, {
+    headers: { Accept: "application/json" }
+  }, { label: "NASA APOD Basic" });
+  if (!response.ok) throw new Error(`NASA APOD Basic HTTP ${response.status}`);
+  const item = normalizeApod(await response.json());
+  const previous = await readJson(file);
+  if (typeof previous?.item?.date === "string" && item.date < previous.item.date) {
+    throw new Error("NASA APOD Basic returned an older entry than the cache");
+  }
+  const cache = { updatedAt: new Date().toISOString(), item };
+  await writeJson(file, cache);
+  return cache;
 }
 
 async function main() {
@@ -254,7 +311,7 @@ async function main() {
   // Each source is independent: one outage must not block the other.
   const [arxiv, apod] = await Promise.allSettled([
     fetchArxiv(previousArxiv),
-    fetchApod()
+    refreshApodCache(apodFile)
   ]);
 
   if (arxiv.status === "fulfilled") {
@@ -265,10 +322,19 @@ async function main() {
   }
 
   if (apod.status === "fulfilled") {
-    await writeJson(apodFile, apod.value);
     console.log("NASA APOD cache updated.");
   } else {
     warn(`NASA APOD update skipped, keeping previous cache: ${apod.reason?.message || apod.reason}`);
+  }
+
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, [
+      "### Science cache",
+      "",
+      `- arXiv: ${arxiv.status === "fulfilled" ? "updated" : "not updated (previous cache retained)"}`,
+      `- NASA APOD: ${apod.status === "fulfilled" ? `updated (${apod.value.item.date})` : "not updated (previous cache retained)"}`,
+      ""
+    ].join("\n"));
   }
 
   if (arxiv.status === "rejected" && apod.status === "rejected") {
@@ -276,7 +342,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((err) => {
+    console.error(err);
+    process.exitCode = 1;
+  });
+}

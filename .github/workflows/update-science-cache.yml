@@ -26,8 +26,6 @@ jobs:
           node-version: 22
 
       - name: Update cache
-        env:
-          NASA_API_KEY: ${{ secrets.NASA_API_KEY }}
         run: node scripts/update-science-cache.mjs
 
       - name: Commit and push

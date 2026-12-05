@@ -4397,34 +4397,51 @@
     return iframe;
   }
 
+  function apodImageUrl(value) {
+    const url = safeHref(value, '');
+    return url && !/nasa[-_]?logo/i.test(new URL(url).pathname) ? url : '';
+  }
+
+  function apodArticleUrl(item) {
+    if (item?.permalink) return safeHref(item.permalink, '');
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(item?.date) ? item.date.slice(2).replaceAll('-', '') : '';
+    return date ? `https://apod.nasa.gov/apod/ap${date}.html` : '';
+  }
+
   function renderApodMediaBlock(container, item, title) {
     if (!container) return;
-
-    const imageUrl = safeHref(item?.url || item?.hdurl, '');
-    if (item?.media_type === 'image' && imageUrl) {
-      const img = document.createElement('img');
-      img.src = imageUrl;
-      img.alt = title;
-      img.loading = 'lazy';
-      container.replaceChildren(img);
+    const type = item?.media_type;
+    const legacyUrl = item?.permalink ? '' : item?.url;
+    const imageUrl = apodImageUrl(item?.imageUrl)
+      || (type === 'image' ? apodImageUrl(legacyUrl) || apodImageUrl(item?.permalink ? '' : item?.hdurl) : '');
+    const image = imageUrl ? document.createElement('img') : null;
+    if (image) {
+      image.src = imageUrl;
+      image.alt = title;
+      image.loading = 'lazy';
+    }
+    if (type === 'image' && image) {
+      container.replaceChildren(image);
       return;
     }
 
-    const videoUrl = safeHref(item?.url || item?.hdurl, '');
-    if (videoUrl) {
-      const videoNode = createApodVideoNode(videoUrl, title);
-      if (videoNode) {
-        container.replaceChildren(videoNode);
-        return;
-      }
+    const isVideo = type === 'video' || type === 'iframe';
+    const videoUrl = isVideo ? safeHref(legacyUrl, '') : '';
+    const videoNode = videoUrl ? createApodVideoNode(videoUrl, title) : null;
+    if (videoNode) {
+      container.replaceChildren(videoNode);
+      return;
+    }
 
+    const target = apodArticleUrl(item) || videoUrl;
+    if (target) {
       const link = document.createElement('a');
-      link.className = 'btn btn-ghost';
-      link.href = videoUrl;
+      link.className = image ? 'btn btn-primary apod-thumbnail-link' : 'btn btn-ghost';
+      link.href = target;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      link.textContent = i18n.viewVideo;
-      container.replaceChildren(link);
+      link.textContent = isVideo ? i18n.viewVideo : (isEn ? 'View on NASA' : 'Ver en NASA');
+      container.replaceChildren(...(image ? [image, link] : [link]));
       return;
     }
 
@@ -4447,13 +4464,14 @@
       setUpdated(elApodUpdated, updatedAt);
       updateGlobalUpdated(updatedAt);
 
-      const title = safeText(item.title) || 'NASA APOD';
+      const rawTitle = safeText(item.title);
+      const title = /^NASA Science$/i.test(rawTitle) ? 'NASA APOD' : rawTitle || 'NASA APOD';
       const descCard = truncate(item.explanation, 220);
       const descHero = safeText(item.explanation) || (isEn
         ? 'Explore astronomy imagery and explanations curated by NASA.'
         : 'Explora imagenes y explicaciones astronomicas seleccionadas por NASA.');
       const date = formatDate(item.date);
-      const targetUrl = safeHref(item.url, 'https://apod.nasa.gov/');
+      const targetUrl = apodArticleUrl(item) || 'https://apod.nasa.gov/';
 
       if (elApodTitle) elApodTitle.textContent = title;
       if (elApodDate) elApodDate.textContent = date;
@@ -10666,6 +10684,8 @@
     if (typeof window === 'undefined' || !window.__SCIENCE_ENABLE_TEST_HOOKS__) return;
 
     window.__SCIENCE_TEST_HOOKS__ = {
+      renderApodMediaBlock,
+      apodArticleUrl,
       rebalanceSourceBlend,
       normalizeSourceBlend,
       summarizeSourceBlendValue,
