@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-05T23:25:27.944Z",
+  "updatedAt": "2026-12-06T15:10:27.603Z",
   "item": {
-    "date": "2026-12-05",
-    "title": "MESSENGER's First Day",
-    "explanation": "One solar day on a planet is the length of time from noon to noon. A solar day lasts 24 hours on planet Earth. On Mercury a solar day is about 176 Earth days long and beginning in April 2011, during its first Mercury solar day in orbit, the MESSENGER spacecraft imaged nearly the entire surface of the innermost planet. The image data was used to generate a global monochrome map at 250 meters per pixel resolution and a 1 kilometer per pixel resolution color map. Shown here are examples of both monochrome (left) and color maps. The mosaics were constructed from thousands of images made under uniform lighting conditions, and centered along the planet's 75 degrees East longitude meridian. After more than 4 years in Mercury orbit, the MESSENGER spacecraft was targeted to impact the surface on April 30, 2015. That marked the end of the first Mercury orbiter's pioneering exploration of the rocky terrestrial world. Tomorrow's picture: Sunday's Childe",
-    "media_type": "image",
-    "permalink": "https://science.nasa.gov/image-article/apod-2011-october-8-messengers-first-day-2/",
-    "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg?w=1619&h=992&fit=clip"
+    "date": "2026-12-06",
+    "title": "Parker: Sounds of the Solar Wind",
+    "explanation": "What does the solar wind sound like? A wind of fast moving particles blows out from our Sun, and although space transmits sound poorly, particle impact and variable-field data from NASA's near-Sun Parker Solar Probe is being translated into sound. The disarming audio track of the featured video recounts several of these reverberations, including spooky-sounding plasma oscillations (heard first), hurricane-sounding whistler mode waves (heard next), and hard-to-describe dispersive chirping waves (heard last). Also impressive is the video's time-lapse visual track which shows Parker's view to the side of its sun shield, and where the planets Earth, Jupiter, Mercury and Venus appear in succession, interspersed with bursts of powerful cosmic rays impacting the imager. The nature of the solar wind near Mercury is surprisingly different from near the Earth, and much study is underway to better understand the differences. Tomorrow's picture: Andromeda Deep",
+    "media_type": "video",
+    "permalink": "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/",
+    "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/SolarWindSounds_Parker_first_frame.jpg?w=360&h=384&fit=clip"
   }
 }
