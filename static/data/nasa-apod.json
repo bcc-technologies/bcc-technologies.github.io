@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-12-08T17:36:38.916Z",
+  "updatedAt": "2026-12-09T19:54:24.834Z",
   "item": {
-    "date": "2026-12-08",
-    "title": "Carina Nebula Complex from Roman Space Telescope",
-    "explanation": "How do stars form and die? To help answer this question, NASA's new Nancy Grace Roman Space Telescope was deployed to image one of the busiest stellar neighborhoods visible from Earth: the Carina Nebula Complex. The featured image is one of the first taken by the new Roman telescope and reveals previously unseen details in glowing gas and dark dust near young stars. Roman's image captures a wide field that includes Carina's Cosmic Cliffs of star formation on the lower right of the central bubble, imaged in 2022 by the James Webb Space Telescope. This mostly infrared picture has been mapped to different visible colors, including the blue-colored circular arcs of gas visible on the upper left. Generally, Roman will frequently return to its wide fields to allow the exploration of the variability of our universe, being projected to reveal evidence of thousands of extrasolar planets and discover multitudes of universe-calibrating supernovas. Tomorrow: Gaia planets",
-    "media_type": "image",
-    "permalink": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
-    "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg?w=45680&h=28406&fit=clip"
+    "date": "2026-12-09",
+    "title": "Gaia Discovers Thousands of Potential Exoplanets",
+    "explanation": "Has someone strung up holiday lights across the Milky Way? Today’s video depicts 963 twinkling lights, each associated with a potential exoplanet found by ESA’s Gaia mission using the transit method. Each dot corresponds to a star system and each blink (exaggerated so we can see) corresponds to a planet passing in front of the star, blocking some of its light. The video is sped up to include 5.5 years of the mission. Over that time, Gaia revealed 9,600 potential planets throughout the Milky Way and the Magellanic Clouds. The majority were discovered with the astrometry method: the wobble of a star as it travels due to the gravitational pull of its planet(s). Only 6,500 exoplanets have been discovered using all detection methods since the first exoplanet discovery in 1992. With more and more exoplanet discoveries — from missions like TESS and Roman to backyard telescopes and enthusiastic citizen scientists — we are understanding more about how our Solar System fits in and why Earth is currently the only known planet to host life. Tomorrow's picture: open space",
+    "media_type": "video",
+    "permalink": "https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/",
+    "imageUrl": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/aurora_variable_planetary_transits_offset_4K.jpg?w=4096&h=2048&fit=clip"
   }
 }
