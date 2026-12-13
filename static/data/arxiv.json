@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T21:30:23.501Z",
+  "updatedAt": "2026-12-13T20:52:48.799Z",
   "groups": [
     {
       "id": "physics",
@@ -8438,24 +8438,6 @@
       "group": "math"
     },
     {
-      "id": "http://arxiv.org/abs/2612.14385v2",
-      "link": "http://arxiv.org/abs/2612.14385v2",
-      "title": "Quadratic supercongruences for total-degree truncations of factorial-ratio series",
-      "summary": "Let $m_1,\\dots,m_r\\ge2$ be integers with sum $c$. Consider the series $\\mathcal{F}$ in $d$ variables with coefficients $\\prod_ν(m_ν|\\boldsymbol{n}|)!/\\prod_i(n_i!)^c$, where $|\\boldsymbol{n}|=\\sum_i n_i$. Integral canonical coordinates define a Frobenius lift $\\boldsymbolΣ$ by raising those coordinates to the $p$-th power. For every odd prime $p$ and every positive integer $N$ divisible by $p$, the quotient $\\mathcal{F}/(\\mathcal{F}\\circ\\boldsymbolΣ)$ agrees modulo $p^{2v_p(N)}$ with the corresponding quotient of total-degree truncations at $N$ and $N/p$. Specialization proves the truncation congruence of Beukers and Vlasenko for the hypercubic, simplicial and hyperoctahedral families, formally for every odd prime and in the completed ordinary ring under explicit geometric hypotheses. The proof combines exact interpolation of coefficients and logarithmic columns, bounded integral factorization through a canonical Hessian, and a carry estimate for terms crossing a total-degree boundary. The prime $3$ is treated separately. Explicit defects at $p=3$ and $p=5$ show that the exponent cannot be increased uniformly.",
-      "published": "2026-12-09T05:43:51Z",
-      "updated": "2026-12-10T16:43:56Z",
-      "authors": [
-        "Santiago Pineda Montoya"
-      ],
-      "categories": [
-        "math.NT",
-        "math.AG"
-      ],
-      "primaryCategory": "math.NT",
-      "sourceGroup": "math",
-      "group": "math"
-    },
-    {
       "id": "http://arxiv.org/abs/2612.17067v1",
       "link": "http://arxiv.org/abs/2612.17067v1",
       "title": "Consensus-Gated Lateral Prompting for Mathematical Discovery",
@@ -8473,6 +8455,24 @@
       "primaryCategory": "cs.AI",
       "sourceGroup": "math",
       "group": "cs"
+    },
+    {
+      "id": "http://arxiv.org/abs/2612.14385v2",
+      "link": "http://arxiv.org/abs/2612.14385v2",
+      "title": "Quadratic supercongruences for total-degree truncations of factorial-ratio series",
+      "summary": "Let $m_1,\\dots,m_r\\ge2$ be integers with sum $c$. Consider the series $\\mathcal{F}$ in $d$ variables with coefficients $\\prod_ν(m_ν|\\boldsymbol{n}|)!/\\prod_i(n_i!)^c$, where $|\\boldsymbol{n}|=\\sum_i n_i$. Integral canonical coordinates define a Frobenius lift $\\boldsymbolΣ$ by raising those coordinates to the $p$-th power. For every odd prime $p$ and every positive integer $N$ divisible by $p$, the quotient $\\mathcal{F}/(\\mathcal{F}\\circ\\boldsymbolΣ)$ agrees modulo $p^{2v_p(N)}$ with the corresponding quotient of total-degree truncations at $N$ and $N/p$. Specialization proves the truncation congruence of Beukers and Vlasenko for the hypercubic, simplicial and hyperoctahedral families, formally for every odd prime and in the completed ordinary ring under explicit geometric hypotheses. The proof combines exact interpolation of coefficients and logarithmic columns, bounded integral factorization through a canonical Hessian, and a carry estimate for terms crossing a total-degree boundary. The prime $3$ is treated separately. Explicit defects at $p=3$ and $p=5$ show that the exponent cannot be increased uniformly.",
+      "published": "2026-12-09T05:43:51Z",
+      "updated": "2026-12-10T16:43:56Z",
+      "authors": [
+        "Santiago Pineda Montoya"
+      ],
+      "categories": [
+        "math.NT",
+        "math.AG"
+      ],
+      "primaryCategory": "math.NT",
+      "sourceGroup": "math",
+      "group": "math"
     },
     {
       "id": "http://arxiv.org/abs/2607.07458v2",
