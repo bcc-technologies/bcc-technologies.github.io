@@ -123,6 +123,15 @@
         global: "BCCWorkspaceMapsLicensing"
       },
       {
+        id: "map-incidents",
+        views: ["incidencias-map"],
+        styles: ["css/workspace/features/map-incidents.css"],
+        permission: "map.dev.access",
+        scripts: ["js/workspace/map-incidents.js"],
+        selector: "[data-map-incidents-workspace]",
+        global: "BCCWorkspaceMapIncidents"
+      },
+      {
         id: "intelligence",
         views: ["science-radar"],
         styles: ["css/workspace/features/intelligence.css"],
