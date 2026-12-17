@@ -104,7 +104,7 @@ for select
 to anon
 using (is_published = true);
 -- Keep this in sync with
--- supabase/migrations/20260913121500_fix_cms_posts_read_isolation_regression.sql:
+-- supabase/migrations/20260913175150_fix_cms_posts_read_isolation_regression.sql:
 -- using can_manage_cms_content() alone here (true for every CMS user,
 -- including a plain author) would let any author read every other author's
 -- drafts, undoing cms_posts' per-author isolation. Reads must check
