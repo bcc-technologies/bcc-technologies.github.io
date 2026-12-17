@@ -2035,6 +2035,15 @@ window.BCC_SCIENCE_RADAR_PILOT_ENABLED = true;
         global: "BCCWorkspaceMapsLicensing"
       },
       {
+        id: "map-incidents",
+        views: ["incidencias-map"],
+        styles: ["css/workspace/features/map-incidents.css"],
+        permission: "map.dev.access",
+        scripts: ["js/workspace/map-incidents.js"],
+        selector: "[data-map-incidents-workspace]",
+        global: "BCCWorkspaceMapIncidents"
+      },
+      {
         id: "intelligence",
         views: ["science-radar"],
         styles: ["css/workspace/features/intelligence.css"],
@@ -6008,6 +6017,9 @@ document.addEventListener("DOMContentLoaded", () => {
       ] },
       { id: "map-platform", label: "Plataforma MAP", permission: "platform.licenses.read", items: [
         { href: "#maps-licensing", label: "Licencias y acceso", icon: "map", permission: "platform.licenses.read" }
+      ] },
+      { id: "map-development", label: "Desarrollo MAP", permission: "map.dev.access", items: [
+        { href: "#incidencias-map", label: "Incidencias", icon: "triangle-alert", permission: "map.dev.access" }
       ] },
       { id: "external-intelligence", label: "Inteligencia externa", permission: "department:manage", items: [
         { href: "#science-radar", label: "Science Radar", icon: "radar", permission: "department:manage" },

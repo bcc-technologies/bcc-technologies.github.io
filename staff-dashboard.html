@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="en" href="/en/staff-dashboard.html" />
   <meta name="bcc-lang-targets" content="es,en" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.110.8" defer data-bcc-supabase-js="true"></script>
-  <script src="assets/workspace/dashboard-staff.js?v=1bbcce03c33cedef" defer></script>
+  <script src="assets/workspace/dashboard-staff.js?v=96a8d63c6d2d64a3" defer></script>
 </head>
 <body class="dashboard-shell workspace-shell workspace-refined staff-workspace">
   <div class="workspace">
@@ -448,6 +448,11 @@
         <section class="workspace-view" id="maps-licensing" data-permission-required="platform.licenses.read" data-workspace-view data-view-title="MAPs" hidden>
           <section data-maps-licensing-workspace aria-label="MAPs y gestión de licencias">
             <p class="muted-text">Cargando gestión de licencias MAP...</p>
+          </section>
+        </section>
+        <section class="workspace-view" id="incidencias-map" data-permission-required="map.dev.access" data-workspace-view data-view-title="Incidencias MAP" hidden>
+          <section data-map-incidents-workspace aria-label="Incidencias reportadas por los MAP">
+            <p class="muted-text">Cargando incidencias MAP...</p>
           </section>
         </section>
         <section class="workspace-view" id="product-intelligence" data-permission-required="department:manage" data-workspace-view data-view-title="Product Intelligence" hidden>

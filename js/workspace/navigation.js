@@ -36,6 +36,9 @@
       { id: "map-platform", label: "Plataforma MAP", permission: "platform.licenses.read", items: [
         { href: "#maps-licensing", label: "Licencias y acceso", icon: "map", permission: "platform.licenses.read" }
       ] },
+      { id: "map-development", label: "Desarrollo MAP", permission: "map.dev.access", items: [
+        { href: "#incidencias-map", label: "Incidencias", icon: "triangle-alert", permission: "map.dev.access" }
+      ] },
       { id: "external-intelligence", label: "Inteligencia externa", permission: "department:manage", items: [
         { href: "#science-radar", label: "Science Radar", icon: "radar", permission: "department:manage" },
         { href: "#business-radar", label: "Business Radar", icon: "scan-search", permission: "department:manage" },

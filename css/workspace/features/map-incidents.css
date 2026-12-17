@@ -1,0 +1,103 @@
+/* MAP support incidents: developer triage list. */
+@layer workspace.features {
+  [data-map-incidents-workspace]{
+    display: grid;
+    gap: 14px;
+  }
+
+  .map-incident-filters{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .map-incident-filters button{
+    border: 1px solid var(--border);
+    border-radius: var(--workspace-radius-control);
+    background: var(--surface-solid);
+    color: var(--muted);
+    padding: 6px 12px;
+    font: inherit;
+    font-size: .82rem;
+    cursor: pointer;
+  }
+
+  .map-incident-filters button.active{
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .map-incident-list{
+    display: grid;
+    gap: 10px;
+  }
+
+  .map-incident{
+    display: grid;
+    gap: 8px;
+    border: 1px solid var(--border);
+    border-radius: var(--workspace-radius-panel);
+    background: var(--surface-solid);
+    padding: 14px 16px;
+  }
+
+  .map-incident-head{
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .map-incident-message{
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .map-incident-meta{
+    margin: 0;
+    color: var(--muted);
+    font-size: .8rem;
+  }
+
+  .map-incident-details summary{
+    cursor: pointer;
+    color: var(--muted);
+    font-size: .82rem;
+  }
+
+  .map-incident-details dl{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px 16px;
+    margin: 10px 0;
+  }
+
+  .map-incident-details dt{
+    color: var(--muted);
+    font-size: .74rem;
+  }
+
+  .map-incident-details dd{
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: .82rem;
+  }
+
+  .map-incident-code pre{
+    max-height: 280px;
+    overflow: auto;
+    margin: 4px 0 10px;
+    border-radius: var(--workspace-radius-control);
+    background: var(--surface-muted);
+    padding: 10px;
+    font-size: .74rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .map-incident-actions{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+}
