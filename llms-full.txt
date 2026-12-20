@@ -76,7 +76,7 @@ with MapNanoClient(
 - Particle instances (`quality`): `2.0` credits
 - Each material metric (`porosity`, `roughness`, `shape`, `composition`, `defects`): `0.5` credits
 - Distribution fitting (`distribution`): `0.2` credits
-- Megapixel multipliers: <=4 MP = 1x, <=16 MP = 2x, <=36 MP = 4x, >36 MP = 8x.
+- Megapixel multipliers: <=4 MP = 1x, <=16 MP = 2x, <=50 MP = 4x, >50 MP = 8x.
 - Failed analyses automatically release reserved credits (0 charge).
 
 ## Scientific Guardrails for AI Agents

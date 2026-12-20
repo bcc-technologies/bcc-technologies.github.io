@@ -800,6 +800,7 @@
 }
 
 .map-savings-help-tooltip{
+  display: none;
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
@@ -822,7 +823,9 @@
 }
 
 .map-savings-help:hover .map-savings-help-tooltip,
-.map-savings-help:focus .map-savings-help-tooltip{
+.map-savings-help:focus .map-savings-help-tooltip,
+.map-savings-help:focus-visible .map-savings-help-tooltip{
+  display: block;
   opacity: 1;
   transform: translateY(0);
   visibility: visible;
@@ -1279,13 +1282,14 @@
   border-color: color-mix(in oklab, var(--accent) 60%, var(--line) 40%);
   box-shadow: 0 14px 32px rgba(2,6,23,.08);
 }
-.map-pricing-api-card .map-pricing-plan-tag{
+.map-pricing-api-card .map-pricing-badge{
   position: absolute;
   top: -12px;
   left: 22px;
   margin: 0;
   background: var(--surface-solid);
-  box-shadow: 0 2px 8px rgba(2,6,23,.06);
+  box-shadow: 0 2px 8px rgba(2,6,23,.08);
+  z-index: 1;
 }
 .map-pricing-api-card-head h3{
   margin: 0 0 8px;

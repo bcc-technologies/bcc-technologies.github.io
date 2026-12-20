@@ -332,6 +332,10 @@
     return PLANS.find(plan => plan.id === id) || null;
   }
 
+  function apiPlanById(id) {
+    return API_MCP_PLANS.find(plan => plan.id === id) || null;
+  }
+
   function normalizePlanId(value) {
     return String(value || "").trim().toLowerCase().replace(/^map[-\s]?nano\s*/i, "").replace(/[^a-z]+/g, "");
   }
@@ -348,6 +352,8 @@
   }
 
   function requestTypeForPlan(planId, options = {}) {
+    if (planId === "api_starter" || planId === "api_growth") return "api_credits";
+    if (planId === "onprem_server") return "api_onprem_quote";
     if (planId === "institutional") return "institutional_quote";
     if (planId === "project") return "project_access";
     if (options.upgrade) return "upgrade";
@@ -393,6 +399,7 @@
     monthlyLabel,
     projectPriceLabel,
     planById,
+    apiPlanById,
     planIdForLicense,
     hasEntitlement,
     requestTypeForPlan,

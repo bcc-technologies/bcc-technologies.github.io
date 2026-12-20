@@ -4,7 +4,7 @@
     "client": {
       "css": {
         "file": "assets/workspace/dashboard-client.css",
-        "version": "a6376e15e8214a69"
+        "version": "d1fb710a4d730b59"
       },
       "javascript": {
         "file": "assets/workspace/dashboard-client.js",

@@ -16,12 +16,14 @@
   </script>
 
 <title>MAP-Nano | Análisis reproducible de microestructuras - BCC Technologies</title>
-  <meta name="description" content="MAP-Nano convierte imágenes SEM y ópticas en métricas reproducibles de rugosidad, porosidad y morfología.">
+  <meta name="description" content="MAP-Nano convierte imágenes SEM y ópticas en métricas reproducibles de rugosidad, porosidad y morfología — con interfaz visual, API REST (/v1/nano), SDK Python y servidor MCP para agentes IA.">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+  <link rel="alternate" type="application/json" href="/.well-known/mcp.json" title="MAP-Nano MCP Server Card">
   <link rel="stylesheet" href="css/00-tokens.css">
   <link rel="stylesheet" href="css/01-base.css">
   <link rel="stylesheet" href="css/02-layout.css">
   <link rel="stylesheet" href="css/03-components.css">
-  <link rel="stylesheet" href="css/pages/product_maps_nano.css">
+  <link rel="stylesheet" href="css/pages/product_maps_nano.css?v=api-mcp-2026">
   <link rel="stylesheet" href="css/components/map-breadcrumb.css">
   <link rel="icon" type="image/png" href="/static/favicon-tab-complete-16.png?v=tab-complete-20260729" sizes="16x16" />
   <link rel="apple-touch-icon" href="/static/favicon-apple-touch.png?v=brand-mobile-20260729" sizes="180x180" />
@@ -35,7 +37,13 @@
     "name":"MAP-Nano",
     "operatingSystem":"Windows, Linux, macOS, Web",
     "applicationCategory":"ScientificSoftware",
-    "description":"Análisis reproducible de imágenes SEM y ópticas para rugosidad, porosidad y morfología, con flujos por lote.",
+    "description":"Análisis reproducible de imágenes SEM y ópticas para rugosidad, porosidad y morfología, con interfaz visual, API REST (/v1/nano), SDK Python y servidor MCP.",
+    "featureList":[
+      "Calibración automática de barra de escala SEM",
+      "Segmentación de instancias de partículas (D10/D50/D90) y contornos",
+      "Métricas de porosidad, rugosidad, morfología y defectos",
+      "API REST /v1/nano, SDK Python (map-nano-client) y servidor MCP (/mcp)"
+    ],
     "url":"https://bcctechnologies.com.do/product_maps_nano.html",
     "image":"https://bcctechnologies.com.do/static/mapnano.png",
     "offers": {
