@@ -1,0 +1,87 @@
+# BCC Technologies — MAP-Nano API & MCP Full Technical Guide
+
+## Overview
+MAP-Nano converts SEM, TEM, and optical micrographs into calibrated, reproducible quantitative data:
+- Automatic scale-bar calibration and SEM info-bar cropping
+- Particle instance segmentation (`fast` SEM and `quality` gradient-topology) with D10/D50/D90 statistics
+- Contour spacing analysis (`bcc` and `lac`) kept strictly distinct from individual particle counts
+- Material characterization metrics (`porosity`, `roughness`, `shape`, tonal `composition` domains, `defects`)
+- Statistical distribution fitting (`weibull`, `lognormal`, `normal`, `gamma`, `exponential`)
+- Exportable artifacts (`csv`, `json`, `particle_overlay`, `contour_overlay`, `binary_mask`, `adjacency_graph`)
+
+## Connecting an AI Agent via MCP
+### 1. Remote Streamable HTTP (Cloud SaaS — 25 free Sandbox credits/month)
+Create a free API key at https://map-nano.onrender.com/api-access and configure your MCP client (Claude Desktop, Cursor, Antigravity, etc.):
+
+```json
+{
+  "mcpServers": {
+    "map-nano": {
+      "url": "https://map-nano.onrender.com/mcp",
+      "headers": {
+        "Authorization": "Bearer map_live_YOUR_KEY"
+      }
+    }
+  }
+}
+```
+
+### 2. Local Desktop / On-Premise (Zero Cloud Uploads)
+```json
+{
+  "mcpServers": {
+    "map-nano-local": {
+      "command": "C:/Program Files/MAP-Nano/MAP-Nano-MCP.exe",
+      "args": ["--mode", "local"],
+      "env": {
+        "MAP_ALLOWED_DATA_ROOTS": "C:/MicroscopyData"
+      }
+    }
+  }
+}
+```
+
+## MCP Tools
+- `nano_estimate_credits`: Estimate exact Nano Credits before executing an analysis.
+- `nano_inspect_image`: Detect scale bar, units/pixel, and crop region (`image_base64` or `image_source`).
+- `nano_analyze_particles`: Segment particle instances (`fast`/`quality`) and/or contour spacing (`bcc`/`lac`) with distribution fit (`image_base64` or `image_source`).
+- `nano_analyze_material_metrics`: Compute `porosity`, `roughness`, `shape`, `composition`, `defects` (`image_base64` or `image_source`).
+- `nano_batch_analyze_folder`: Batch-process local microscopy folders (Desktop/On-Premise only).
+- `nano_fit_distribution`: Fit Weibull, Lognormal, Normal, Gamma, or Exponential models across analyses or numeric samples.
+- `nano_export_artifact`: Retrieve `csv`, `json`, `particle_overlay`, `contour_overlay`, `binary_mask`, or `adjacency_graph`.
+- `nano_get_usage`: Check remaining Nano Credits, deployment profile, and license status.
+
+## Python SDK (`map-nano-client`)
+```python
+from map_nano_client import MapNanoClient
+
+with MapNanoClient(
+    base_url="https://map-nano.onrender.com",
+    api_key="map_live_YOUR_KEY",
+) as client:
+    res = client.analyze_image(
+        "TiO2_50kX.tif",
+        particle_engine="fast",
+        metrics=["porosity", "roughness"],
+        fit_distribution="lognormal",
+        artifacts=["csv", "particle_overlay"],
+    )
+    print(res["results"]["particle_instances"]["size_statistics"])
+    client.download_artifact(res["analysis_id"], "csv", "results.csv")
+```
+
+## Nano Credits Pricing (`nano-credits-v1`)
+- Auto-scale & crop (`detect_scale`): `0.2` credits
+- Particle instances (`fast`) or Contours (`bcc`/`lac`): `1.0` credit
+- Particle instances (`quality`): `2.0` credits
+- Each material metric (`porosity`, `roughness`, `shape`, `composition`, `defects`): `0.5` credits
+- Distribution fitting (`distribution`): `0.2` credits
+- Megapixel multipliers: <=4 MP = 1x, <=16 MP = 2x, <=36 MP = 4x, >36 MP = 8x.
+- Failed analyses automatically release reserved credits (0 charge).
+
+## Scientific Guardrails for AI Agents
+- Always verify `calibration.unit` and scale confidence before reporting physical units.
+- Never report contour spacing (`bcc`/`lac`) as individual particle counts.
+- `roughness` (`Ra`, `Rq`, `Rz`, `Rt`) is reported in `intensity_8bit` (image-intensity texture, not AFM height).
+- `composition` reports K-means tonal/color domains (`Domain A/B/C`), not chemical/EDX elemental composition.
+- Always surface `particle_overlay` or `contour_overlay` for visual audit by the researcher.

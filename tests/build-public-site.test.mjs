@@ -16,6 +16,9 @@ test("the published site keeps the pages and leaves internal files out", () => {
     "robots.txt",
     "sitemap.xml",
     "workspace-service-worker.js",
+    "llms.txt",
+    "llms-full.txt",
+    ".well-known/mcp.json",
     "js/supabase-config.js",
     "admin-local/public/index.html",
     "admin-local/public/admin.js"

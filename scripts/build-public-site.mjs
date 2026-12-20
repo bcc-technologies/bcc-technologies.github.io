@@ -15,7 +15,14 @@ import { fileURLToPath } from "node:url";
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 // Top-level files served as-is, besides every top-level *.html page.
-const ROOT_FILES = ["robots.txt", "sitemap.xml", "workspace-service-worker.js"];
+const ROOT_FILES = [
+  "robots.txt",
+  "sitemap.xml",
+  "workspace-service-worker.js",
+  "llms.txt",
+  "llms-full.txt",
+  ".well-known/mcp.json"
+];
 
 // Folders published whole (minus the exclusions below).
 const PUBLIC_DIRS = ["assets", "blog", "content", "css", "en", "js", "static"];
