@@ -52,6 +52,10 @@
     {
       "name": "nano_get_usage",
       "description": "Check remaining Nano Credits, deployment profile, and license status."
+    },
+    {
+      "name": "nano_request_capacity",
+      "description": "Notify BCC Technologies when a legitimate microscopy workflow needs higher credits, RPM, larger image/batch compute, or an On-Premise deployment."
     }
   ],
   "resources": [

@@ -50,6 +50,7 @@ Create a free API key at https://map-nano.onrender.com/api-access and configure 
 - `nano_fit_distribution`: Fit Weibull, Lognormal, Normal, Gamma, or Exponential models across analyses or numeric samples.
 - `nano_export_artifact`: Retrieve `csv`, `json`, `particle_overlay`, `contour_overlay`, `binary_mask`, or `adjacency_graph`.
 - `nano_get_usage`: Check remaining Nano Credits, deployment profile, and license status.
+- `nano_request_capacity`: Submit a structured capacity or compute request to BCC Technologies when a legitimate microscopy workflow needs higher credits, RPM, large-image compute, or an On-Premise quote (`POST /v1/feedback/capacity`, max 3/24h).
 
 ## Python SDK (`map-nano-client`)
 ```python
