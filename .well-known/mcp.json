@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "name": "map-nano-mcp",
+  "display_name": "MAP-Nano Microscopy Analysis (BCC Technologies)",
+  "version": "1.0.0",
+  "protocolVersion": "2025-03-26",
+  "api_version": "2026-04-01",
+  "description": "Quantitative SEM/TEM/optical microscopy analysis for nanoparticle sizing, porosity, roughness, shape morphology, defects, and statistical distribution fitting.",
+  "homepage": "https://bcctechnologies.com.do/product_maps_nano.html",
+  "documentation": "https://bcctechnologies.com.do/llms-full.txt",
+  "llms_txt": "https://bcctechnologies.com.do/llms.txt",
+  "pricing_url": "https://map-nano.onrender.com/v1/catalog/pricing",
+  "portal_url": "https://map-nano.onrender.com/api-access",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://map-nano.onrender.com/mcp",
+    "enabled": true
+  },
+  "authentication": {
+    "type": "bearer",
+    "header": "Authorization",
+    "prefix": "Bearer ",
+    "alternative_header": "X-API-Key",
+    "api_key_portal": "https://map-nano.onrender.com/api-access",
+    "free_sandbox_credits_per_month": 25
+  },
+  "tools": [
+    {
+      "name": "nano_estimate_credits",
+      "description": "Estimate Nano Credits required for a planned analysis before running it."
+    },
+    {
+      "name": "nano_inspect_image",
+      "description": "Inspect a micrograph (image_base64, file_id, or local path) and auto-detect scale bar and crop region."
+    },
+    {
+      "name": "nano_analyze_particles",
+      "description": "Run particle instance segmentation (fast/quality) and/or contour spacing (bcc/lac) with calibration and distribution fit."
+    },
+    {
+      "name": "nano_analyze_material_metrics",
+      "description": "Compute porosity, roughness (intensity_8bit), shape, tonal composition domains, and defects."
+    },
+    {
+      "name": "nano_fit_distribution",
+      "description": "Fit Weibull, Lognormal, Normal, Gamma, or Exponential distributions over analyses or numeric samples."
+    },
+    {
+      "name": "nano_export_artifact",
+      "description": "Retrieve csv, json, particle_overlay, contour_overlay, binary_mask, or adjacency_graph artifacts."
+    },
+    {
+      "name": "nano_get_usage",
+      "description": "Check remaining Nano Credits, deployment profile, and license status."
+    },
+    {
+      "name": "nano_request_capacity",
+      "description": "Notify BCC Technologies when a legitimate microscopy workflow needs higher credits, RPM, larger image/batch compute, or an On-Premise deployment."
+    }
+  ],
+  "resources": [
+    "map-nano://catalog/engines",
+    "map-nano://catalog/pricing",
+    "map-nano://analyses/{analysis_id}/summary"
+  ]
+}

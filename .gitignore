@@ -1,3 +1,6 @@
 server-data/
 node_modules/
 .tmp-*/
+
+# Output of npm run build:public (what the static host publishes)
+/public/

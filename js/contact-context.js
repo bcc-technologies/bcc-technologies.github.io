@@ -36,6 +36,7 @@
     const product = PRODUCTS[productKey] || productKey.replace(/[._-]+/g, " ").trim();
     const licenseTypeLabel = LICENSE_TYPES[licenseType] || licenseType.replace(/[_-]+/g, " ").trim();
     const mapNanoPlan = productKey === "map-nano" ? window.BCCMapNanoPlans?.planById?.(planId) : null;
+    const apiMcpPlan = productKey === "map-nano" ? window.BCCMapNanoPlans?.apiPlanById?.(planId) : null;
     const subject = form.querySelector('select[name="subject"]');
     const message = form.querySelector('textarea[name="message"]');
 
@@ -46,6 +47,11 @@
 
     if (HARDWARE.has(productKey)) {
       addHardwareRequest(form, subject, message, product, intent, isEnglish);
+      return;
+    }
+
+    if (apiMcpPlan) {
+      addMapNanoApiMcpFields(form, subject, message, apiMcpPlan, intent, isEnglish);
       return;
     }
 
@@ -107,6 +113,81 @@
     Object.entries(fields).forEach(([name, value]) => {
       if (value !== null && value !== "") addHiddenField(form, name, value);
     });
+  }
+
+  function addMapNanoApiMcpFields(form, subject, message, plan, intent, isEnglish) {
+    if (form.dataset.mapNanoApiMcpFields === "true") return;
+    form.dataset.mapNanoApiMcpFields = "true";
+    const isOnPrem = plan.id === "onprem_server" || intent === "api_onprem_quote";
+    const planLabel = plan.name || (isOnPrem ? "On-Premise API & MCP Server" : "MAP-Nano API & MCP");
+    const pricePart = plan.priceLabel ? ` (${plan.priceLabel})` : "";
+
+    addHiddenField(form, "product_line", "map_nano_api_mcp");
+    addHiddenField(form, "plan_name", planLabel);
+    addHiddenField(form, "billing_model", isOnPrem ? "onprem_workers" : "nano_credits_v1");
+
+    const nameField = form.elements.namedItem("user_name");
+    const emailField = form.elements.namedItem("user_email");
+    if (nameField) nameField.required = true;
+    if (emailField) emailField.required = true;
+
+    if (subject) {
+      const option = document.createElement("option");
+      option.value = `API & MCP: ${planLabel}`;
+      option.textContent = `MAP-Nano API & MCP · ${planLabel}${pricePart}`;
+      option.selected = true;
+      subject.append(option);
+    }
+
+    if (message && !message.value.trim()) {
+      if (isOnPrem) {
+        message.value = isEnglish
+          ? `I would like a quote for ${planLabel} (Docker + offline Ed25519 license). Target environment / estimated concurrent workers: `
+          : `Me gustaría cotizar ${planLabel} (Docker + licencia offline Ed25519). Entorno objetivo / workers concurrentes estimados: `;
+      } else {
+        message.value = isEnglish
+          ? `I would like to activate ${planLabel}${pricePart} with Nano Credits for our MAP-Nano account. Expected monthly micrograph volume / integration (Python SDK, LIMS, or MCP): `
+          : `Me gustaría activar ${planLabel}${pricePart} con Créditos Nano para nuestra cuenta MAP-Nano. Volumen mensual aproximado / integración (SDK Python, LIMS o MCP): `;
+      }
+    }
+
+    const labels = isEnglish
+      ? {
+          organization: "Institution, laboratory, or company",
+          country: "Country",
+          accountEmail: "MAP-Nano / BCC account email to credit",
+          workers: "Estimated Docker workers (2 / 4 / 8 / 16)",
+          integration: "Primary integration",
+          intMcp: "AI agents via MCP (Claude, Cursor, Antigravity)",
+          intPython: "Python SDK / Jupyter notebooks",
+          intLims: "REST API / LIMS pipeline",
+          intBoth: "API + MCP combined"
+        }
+      : {
+          organization: "Institución, laboratorio o empresa",
+          country: "País",
+          accountEmail: "Correo de la cuenta MAP-Nano / BCC a acreditar",
+          workers: "Workers Docker estimados (2 / 4 / 8 / 16)",
+          integration: "Integración principal",
+          intMcp: "Agentes IA vía MCP (Claude, Cursor, Antigravity)",
+          intPython: "SDK Python / notebooks Jupyter",
+          intLims: "API REST / pipeline LIMS",
+          intBoth: "API + MCP combinados"
+        };
+
+    const extraField = isOnPrem
+      ? `<select class="input select" name="estimated_workers" required aria-label="${escapeHtml(labels.workers)}"><option value="2">2 workers</option><option value="4" selected>4 workers</option><option value="8">8 workers</option><option value="16">16 workers</option></select>`
+      : `<input class="input" type="email" name="bcc_account_email" autocomplete="email" placeholder="${escapeHtml(labels.accountEmail)}" required>`;
+
+    const fields = document.createElement("div");
+    fields.className = "map-nano-contact-fields";
+    fields.innerHTML = `
+      <input class="input" type="text" name="organization" autocomplete="organization" placeholder="${escapeHtml(labels.organization)}" required>
+      <input class="input" type="text" name="country" autocomplete="country-name" placeholder="${escapeHtml(labels.country)}" required>
+      ${extraField}
+      <select class="input select" name="integration_channel" required aria-label="${escapeHtml(labels.integration)}"><option value="both">${escapeHtml(labels.intBoth)}</option><option value="mcp">${escapeHtml(labels.intMcp)}</option><option value="python_sdk">${escapeHtml(labels.intPython)}</option><option value="rest_lims">${escapeHtml(labels.intLims)}</option></select>`;
+    message?.before(fields);
+    if (message) message.required = true;
   }
 
   function addMapNanoCommercialFields(form, message, plan, intent, isEnglish) {

@@ -152,6 +152,81 @@
     cta: Object.freeze({ label: "Consultar acceso por proyecto", action: "request_quote" })
   });
 
+  const API_MCP_PORTAL_URL = "https://map-nano.onrender.com/api-access";
+
+  const API_MCP_CREDIT_RATES_ES = Object.freeze([
+    Object.freeze({ id: "detect_scale", label: "Auto-escala y recorte", credits: "0.2 créditos" }),
+    Object.freeze({ id: "fast", label: "Partículas (fast) o Contornos (BCC/LAC)", credits: "1 crédito" }),
+    Object.freeze({ id: "quality", label: "Partículas (quality · topología)", credits: "2 créditos" }),
+    Object.freeze({ id: "metrics", label: "Cada métrica material (porosidad, rugosidad, forma, defectos)", credits: "0.5 créditos" })
+  ]);
+
+  const API_MCP_PLANS_ES = Object.freeze([
+    Object.freeze({
+      id: "api_sandbox",
+      name: "API & MCP Sandbox",
+      priceLabel: "US$0/mes",
+      subLabel: "25 créditos/mes · 20 RPM",
+      description: "Prueba el servidor MCP con Claude, Cursor o Antigravity y el SDK Python sin licencia de escritorio.",
+      features: Object.freeze([
+        "25 Créditos Nano incluidos cada mes",
+        "API REST /v1/nano + MCP Streamable HTTP",
+        "SDK Python ligero (map-nano-client)",
+        "Sin tarjeta ni compromiso comercial"
+      ]),
+      ctaLabel: "Abrir portal API & MCP",
+      ctaHref: API_MCP_PORTAL_URL,
+      external: true
+    }),
+    Object.freeze({
+      id: "api_starter",
+      name: "API & MCP Starter",
+      badge: "Popular",
+      highlighted: true,
+      priceLabel: "US$29/mes",
+      subLabel: "500 créditos/mes · 60 RPM",
+      description: "Para investigadores, notebooks Jupyter y automatización regular asistida por agentes IA.",
+      features: Object.freeze([
+        "500 Créditos Nano mensuales (~US$0.058/crédito)",
+        "Webhooks firmados y jobs asíncronos",
+        "Exportación CSV, JSON y overlays bajo demanda",
+        "Compatible con packs prepago (1k / 5k créditos)"
+      ]),
+      ctaLabel: "Solicitar Starter",
+      ctaPlanId: "api_starter"
+    }),
+    Object.freeze({
+      id: "api_growth",
+      name: "API & MCP Growth",
+      priceLabel: "US$149/mes",
+      subLabel: "3,500 créditos/mes · 180 RPM",
+      description: "Para laboratorios activos, control de calidad automatizado y lotes frecuentes en la nube.",
+      features: Object.freeze([
+        "3,500 Créditos Nano mensuales (~US$0.042/crédito)",
+        "Mayor concurrencia (180 RPM) y webhooks con reintentos",
+        "Estimador de costos previo (/v1/nano/estimate)",
+        "Soporte técnico prioritario para integraciones"
+      ]),
+      ctaLabel: "Solicitar Growth",
+      ctaPlanId: "api_growth"
+    }),
+    Object.freeze({
+      id: "onprem_server",
+      name: "On-Premise API & MCP Server",
+      priceLabel: "Desde US$4,000/año",
+      subLabel: "Licencia por workers (2 / 4 / 8 / 16)",
+      description: "Despliegue Docker local con licencia Ed25519 offline para datos confidenciales e integración LIMS.",
+      features: Object.freeze([
+        "Cero subida de micrografías a servidores externos",
+        "API REST + MCP HTTP en red interna + carpetas locales",
+        "Licencia offline Ed25519 escalable por workers",
+        "Ideal para industria, farma y redes universitarias"
+      ]),
+      ctaLabel: "Cotizar On-Premise",
+      ctaPlanId: "onprem_server"
+    })
+  ]);
+
   const STATUS_ES = Object.freeze({
     active: Object.freeze({ label: "Activa", tone: "success" }),
     trial: Object.freeze({ label: "Prueba", tone: "neutral" }),
@@ -207,6 +282,8 @@
 
   const PLANS = Object.freeze(PLANS_ES.map(plan => Object.freeze({ ...plan, ...(isEnglish() ? EN_PLAN_COPY[plan.id] : {}) })));
   const PROJECT_ACCESS = Object.freeze({ ...PROJECT_ACCESS_ES, ...(isEnglish() ? EN_PROJECT_ACCESS : {}) });
+  const API_MCP_CREDIT_RATES = API_MCP_CREDIT_RATES_ES;
+  const API_MCP_PLANS = API_MCP_PLANS_ES;
   const STATUS = isEnglish() ? EN_STATUS : STATUS_ES;
 
   function formatUsd(value) {
@@ -255,6 +332,10 @@
     return PLANS.find(plan => plan.id === id) || null;
   }
 
+  function apiPlanById(id) {
+    return API_MCP_PLANS.find(plan => plan.id === id) || null;
+  }
+
   function normalizePlanId(value) {
     return String(value || "").trim().toLowerCase().replace(/^map[-\s]?nano\s*/i, "").replace(/[^a-z]+/g, "");
   }
@@ -271,6 +352,8 @@
   }
 
   function requestTypeForPlan(planId, options = {}) {
+    if (planId === "api_starter" || planId === "api_growth") return "api_credits";
+    if (planId === "onprem_server") return "api_onprem_quote";
     if (planId === "institutional") return "institutional_quote";
     if (planId === "project") return "project_access";
     if (options.upgrade) return "upgrade";
@@ -304,6 +387,9 @@
     COMPARISON_FEATURES,
     PLANS,
     PROJECT_ACCESS,
+    API_MCP_PORTAL_URL,
+    API_MCP_CREDIT_RATES,
+    API_MCP_PLANS,
     STATUS,
     formatUsd,
     monthlyEquivalent,
@@ -313,6 +399,7 @@
     monthlyLabel,
     projectPriceLabel,
     planById,
+    apiPlanById,
     planIdForLicense,
     hasEntitlement,
     requestTypeForPlan,

@@ -4,11 +4,11 @@
     "client": {
       "css": {
         "file": "assets/workspace/dashboard-client.css",
-        "version": "a6376e15e8214a69"
+        "version": "d1fb710a4d730b59"
       },
       "javascript": {
         "file": "assets/workspace/dashboard-client.js",
-        "version": "67f95c731000e5dd"
+        "version": "4b4e146e23a94056"
       }
     },
     "staff": {
@@ -18,7 +18,7 @@
       },
       "javascript": {
         "file": "assets/workspace/dashboard-staff.js",
-        "version": "96a8d63c6d2d64a3"
+        "version": "862e998cc29f4e8d"
       }
     }
   }

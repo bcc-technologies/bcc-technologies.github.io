@@ -1,0 +1,27 @@
+# BCC Technologies — MAP-Nano & Scientific Instrumentation
+
+> BCC Technologies builds quantitative scientific software and instrumentation. MAP-Nano is our reproducible SEM/TEM/optical microscopy engine for nanoparticle sizing, porosity, roughness, morphology, defects, and distribution fitting — available as a visual workspace, REST API (`/v1/nano`), Python SDK (`map-nano-client`), and MCP server (`/mcp`).
+
+## MAP-Nano API & MCP (AI Agents & Automation)
+- MCP Server Endpoint (Streamable HTTP): https://map-nano.onrender.com/mcp
+- MCP Discovery Card: https://bcctechnologies.com.do/.well-known/mcp.json
+- Live Backend Discovery Card: https://map-nano.onrender.com/.well-known/mcp.json
+- Full AI Technical Reference: https://bcctechnologies.com.do/llms-full.txt
+- Self-Service API Keys & Sandbox (25 free Nano Credits/month): https://map-nano.onrender.com/api-access
+- Live Pricing & Credits Catalog (JSON): https://map-nano.onrender.com/v1/catalog/pricing
+
+## Public Product & Pricing Pages
+- MAP-Nano Product Overview (ES): https://bcctechnologies.com.do/product_maps_nano.html
+- MAP-Nano Product Overview (EN): https://bcctechnologies.com.do/en/product_maps_nano.html
+- MAP-Nano Plans & API Credits (ES): https://bcctechnologies.com.do/map-nano-pricing.html#api-mcp
+- MAP-Nano Plans & API Credits (EN): https://bcctechnologies.com.do/en/map-nano-pricing.html#api-mcp
+- Products Catalog (ES): https://bcctechnologies.com.do/products.html
+- Products Catalog (EN): https://bcctechnologies.com.do/en/products.html
+
+## Commercial Model (Independent Nano Credits)
+- MAP-Nano API & MCP is billed via **Nano Credits** (`nano-credits-v1`), completely independent of annual visual workspace seat licenses.
+- Free **Sandbox**: US$0/month (25 credits/month, 20 RPM, no credit card).
+- **Starter**: US$29/month (500 credits/month, 60 RPM).
+- **Growth**: US$149/month (3,500 credits/month, 180 RPM).
+- **Prepaid Top-ups**: 1,000 credits (US$49) · 5,000 credits (US$199).
+- **On-Premise API & MCP Server**: From US$4,000/year (Docker + offline Ed25519 license by workers, zero external uploads).

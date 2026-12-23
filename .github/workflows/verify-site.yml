@@ -32,5 +32,8 @@ jobs:
       - name: Check runtime integrity
         run: npm run check:runtime
 
+      - name: Check published site files
+        run: npm run check:public
+
       - name: Run stable test suite
         run: npm run test:ci

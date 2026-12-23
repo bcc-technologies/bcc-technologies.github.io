@@ -16,12 +16,14 @@
   </script>
 
 <title>MAP-Nano | Análisis reproducible de microestructuras - BCC Technologies</title>
-  <meta name="description" content="MAP-Nano convierte imágenes SEM y ópticas en métricas reproducibles de rugosidad, porosidad y morfología.">
+  <meta name="description" content="MAP-Nano convierte imágenes SEM y ópticas en métricas reproducibles de rugosidad, porosidad y morfología — con interfaz visual, API REST (/v1/nano), SDK Python y servidor MCP para agentes IA.">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt">
+  <link rel="alternate" type="application/json" href="/.well-known/mcp.json" title="MAP-Nano MCP Server Card">
   <link rel="stylesheet" href="css/00-tokens.css">
   <link rel="stylesheet" href="css/01-base.css">
   <link rel="stylesheet" href="css/02-layout.css">
   <link rel="stylesheet" href="css/03-components.css">
-  <link rel="stylesheet" href="css/pages/product_maps_nano.css">
+  <link rel="stylesheet" href="css/pages/product_maps_nano.css?v=api-mcp-2026">
   <link rel="stylesheet" href="css/components/map-breadcrumb.css">
   <link rel="icon" type="image/png" href="/static/favicon-tab-complete-16.png?v=tab-complete-20260729" sizes="16x16" />
   <link rel="apple-touch-icon" href="/static/favicon-apple-touch.png?v=brand-mobile-20260729" sizes="180x180" />
@@ -35,7 +37,13 @@
     "name":"MAP-Nano",
     "operatingSystem":"Windows, Linux, macOS, Web",
     "applicationCategory":"ScientificSoftware",
-    "description":"Análisis reproducible de imágenes SEM y ópticas para rugosidad, porosidad y morfología, con flujos por lote.",
+    "description":"Análisis reproducible de imágenes SEM y ópticas para rugosidad, porosidad y morfología, con interfaz visual, API REST (/v1/nano), SDK Python y servidor MCP.",
+    "featureList":[
+      "Calibración automática de barra de escala SEM",
+      "Segmentación de instancias de partículas (D10/D50/D90) y contornos",
+      "Métricas de porosidad, rugosidad, morfología y defectos",
+      "API REST /v1/nano, SDK Python (map-nano-client) y servidor MCP (/mcp)"
+    ],
     "url":"https://bcctechnologies.com.do/product_maps_nano.html",
     "image":"https://bcctechnologies.com.do/static/mapnano.png",
     "offers": {
@@ -259,6 +267,43 @@
           <img src="static/MAP4.png" alt="Web and desktop support" loading="lazy" width="892" height="852" decoding="async" />
         </figure>
       </div>
+
+      <div class="feature-row">
+        <div class="feature-copy">
+          <h3>API Python, automatización y agentes IA (MCP)</h3>
+          <p>Integra el motor cuantitativo de MAP-Nano directamente en scripts de Python, sistemas LIMS o agentes de IA (Claude Desktop, Cursor y Antigravity) con facturación independiente por <strong>Créditos Nano</strong> o servidor Docker On-Premise.</p>
+          <ul class="feature-bullets">
+            <li>API REST <code>/v1/nano</code> + SDK ligero <code>map-nano-client</code></li>
+            <li>Servidor MCP remoto (<code>/mcp</code>) y binario local sin subir imágenes</li>
+            <li>Auto-calibración de escala, jobs asíncronos y webhooks firmados</li>
+          </ul>
+          <div class="row-cta">
+            <a class="btn btn-dark" href="https://map-nano.onrender.com/api-access" target="_blank" rel="noopener">Abrir portal API &amp; MCP</a>
+            <a class="btn btn-ghost" href="/map-nano-pricing.html#api-mcp">Ver planes API &amp; MCP</a>
+          </div>
+        </div>
+        <figure class="feature-media feature-code-card" aria-label="Ejemplo de integración Python SDK y respuesta JSON calibrada">
+          <div class="feature-code-bar">
+            <span class="feature-code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="feature-code-title">analyze_sem.py</span>
+            <span class="feature-code-badge">REST /v1 · MCP</span>
+          </div>
+          <pre class="feature-code-pre"><code><span class="tok-kw">from</span> map_nano_client <span class="tok-kw">import</span> MapNanoClient
+
+<span class="tok-kw">with</span> MapNanoClient(api_key=<span class="tok-str">"map_live_..."</span>) <span class="tok-kw">as</span> client:
+    res = client.analyze_image(
+        <span class="tok-str">"TiO2_50kX.tif"</span>,
+        particle_engine=<span class="tok-str">"fast"</span>,
+        metrics=[<span class="tok-str">"porosity"</span>, <span class="tok-str">"roughness"</span>],
+        fit_distribution=<span class="tok-str">"lognormal"</span>,
+    )</code></pre>
+          <div class="feature-code-out">
+            <div class="feature-code-out-row"><span>d50_nm</span><strong>42.6 nm</strong></div>
+            <div class="feature-code-out-row"><span>porosity_pct</span><strong>14.8 %</strong></div>
+            <div class="feature-code-out-row"><span>billed_credits</span><strong>2.2 cr</strong></div>
+          </div>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -273,7 +318,7 @@
         </div>
         <div>
           <h4>Salidas</h4>
-          <p>Tablas CSV, imágenes anotadas, reportes PDF y API JSON.</p>
+          <p>Tablas CSV, imágenes anotadas, reportes PDF, API REST JSON (/v1/nano), SDK Python y MCP.</p>
         </div>
         <div>
           <h4>Algoritmos</h4>

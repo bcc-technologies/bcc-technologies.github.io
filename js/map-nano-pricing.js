@@ -85,8 +85,45 @@
     </section>`);
   };
 
+  const renderApiMcp = () => {
+    const plans = catalog.API_MCP_PLANS || [];
+    const rates = catalog.API_MCP_CREDIT_RATES || [];
+    if (!plans.length) return "";
+    return localizeMarkup(`<section class="map-pricing-section map-pricing-api" id="api-mcp" aria-labelledby="map-pricing-api-title">
+      <div class="map-pricing-section-head">
+        <p class="map-pricing-eyebrow">API &amp; MCP · Producto independiente por uso</p>
+        <h2 id="map-pricing-api-title">Automatiza MAP-Nano con Créditos Nano o servidor On-Premise</h2>
+        <p>No requiere licencia de escritorio. Conecta scripts de Python, LIMS o agentes IA (Claude Desktop, Cursor, Antigravity) y escala solo por el volumen que procesas.</p>
+      </div>
+      <div class="map-pricing-api-rates" aria-label="Tarifas en Créditos Nano">
+        ${rates.map(item => `<div class="map-pricing-api-rate"><span>${escapeHtml(item.label)}</span><strong>${escapeHtml(item.credits)}</strong></div>`).join("")}
+      </div>
+      <div class="map-pricing-api-grid">
+        ${plans.map(plan => {
+          const href = plan.ctaHref || catalog.requestUrl(plan.ctaPlanId || plan.id);
+          const externalAttrs = plan.external ? ' target="_blank" rel="noopener"' : "";
+          return `<article class="map-pricing-api-card ${plan.highlighted ? "is-highlighted" : ""}">
+            <div class="map-pricing-api-card-head">
+              ${plan.badge ? `<span class="map-pricing-badge">${escapeHtml(plan.badge)}</span>` : ""}
+              <h3>${escapeHtml(plan.name)}</h3>
+              <p>${escapeHtml(plan.description)}</p>
+              <div class="map-pricing-api-price">
+                <strong>${escapeHtml(plan.priceLabel)}</strong>
+                <span>${escapeHtml(plan.subLabel)}</span>
+              </div>
+            </div>
+            <ul>${plan.features.map(feat => `<li>${escapeHtml(feat)}</li>`).join("")}</ul>
+            <a class="btn ${plan.highlighted ? "btn-primary" : "btn-ghost"} map-pricing-cta" href="${escapeHtml(href)}"${externalAttrs} data-map-pricing-plan="${escapeHtml(plan.id)}">${escapeHtml(plan.ctaLabel)}</a>
+          </article>`;
+        }).join("")}
+      </div>
+      <p class="map-pricing-api-footnote">Packs prepago adicionales disponibles: 1,000 créditos (US$49) · 5,000 créditos (US$199). Las imágenes mayores a 4 MP escalan proporcionalmente en créditos; si un análisis falla, los créditos no se cobran.</p>
+    </section>`);
+  };
+
   const faqs = [
     ["¿La licencia se factura mensualmente o anualmente?", "Essential, Professional y Facility se presentan con precio anual. El equivalente mensual es sólo una referencia; la facturación se realiza anualmente."],
+    ["¿La API y el servidor MCP requieren una licencia anual de escritorio?", "No. MAP-Nano API & MCP se ofrece de forma independiente mediante Créditos Nano (con Sandbox gratuito de 25 créditos/mes) o mediante licencia On-Premise Docker escalable por workers."],
     ["¿Qué ocurre si necesito varios usuarios?", "Facility contempla hasta cinco usuarios nominativos o tres concurrentes. Para necesidades distintas, solicita una cotización Institutional o Facility."],
     ["¿Puedo cambiar de plan?", "Sí. El cambio se revisa según la licencia activa, el alcance y el momento contractual. Los administradores de la organización pueden solicitarlo desde el dashboard."],
     ["¿Existe precio académico?", "Pueden solicitarse condiciones académicas según institución, volumen y alcance. No hay una política académica universal publicada todavía."],
@@ -122,12 +159,13 @@
 
   root.innerHTML = localizeMarkup(`
     <section class="map-pricing-hero">
-      <div class="container map-pricing-hero-inner"><div class="map-pricing-hero-copy"><p class="map-pricing-eyebrow"><a href="${productHref}">MAP-Nano</a></p><h1>Planes de MAP-Nano</h1><p>Automatización y trazabilidad para análisis de microestructuras, desde el trabajo individual hasta implementaciones institucionales.</p><div class="map-pricing-hero-actions"><a class="btn btn-primary" href="#planes">Ver planes</a><a class="btn btn-ghost" href="#savings-calculator" data-map-pricing-savings>Calcular ahorro</a><a class="btn btn-ghost" href="#comparar" data-map-pricing-compare>Comparar capacidades</a></div></div>${heroMedia}</div>
+      <div class="container map-pricing-hero-inner"><div class="map-pricing-hero-copy"><p class="map-pricing-eyebrow"><a href="${productHref}">MAP-Nano</a></p><h1>Planes de MAP-Nano</h1><p>Automatización y trazabilidad para análisis de microestructuras, desde el trabajo individual hasta implementaciones institucionales.</p><div class="map-pricing-hero-actions"><a class="btn btn-primary" href="#planes">Ver planes</a><a class="btn btn-ghost" href="#api-mcp">API y MCP (Créditos)</a><a class="btn btn-ghost" href="#savings-calculator" data-map-pricing-savings>Calcular ahorro</a><a class="btn btn-ghost" href="#comparar" data-map-pricing-compare>Comparar capacidades</a></div></div>${heroMedia}</div>
     </section>
     <main class="map-pricing-main">
       <section class="map-pricing-section" id="planes" aria-labelledby="map-pricing-plans-title"><div class="map-pricing-section-head"><p class="map-pricing-eyebrow">Licenciamiento anual</p><h2 id="map-pricing-plans-title">Elige el nivel de operación que corresponde a tu laboratorio</h2><p>Las solicitudes se revisan con BCC antes de emitir una licencia. No hay checkout automático en esta página.</p></div><div class="map-pricing-plan-grid">${catalog.PLANS.map(renderPlan).join("")}</div></section>
       ${renderComparison()}
       ${renderProject()}
+      ${renderApiMcp()}
       <div data-map-nano-savings-calculator></div>
       <section class="map-pricing-return" aria-labelledby="map-pricing-return-title"><div><p class="map-pricing-eyebrow">Uso y retorno</p><h2 id="map-pricing-return-title">El valor depende del flujo de trabajo</h2></div><div><p>En laboratorios con flujo regular de análisis, el ahorro de tiempo técnico puede compensar total o parcialmente el costo de la licencia. El resultado depende del volumen de imágenes, los procedimientos actuales y el nivel de revisión requerido.</p><p>MAP-Nano no reemplaza el microscopio ni elimina la revisión técnica. Reduce trabajo repetitivo y ayuda a estandarizar el análisis.</p></div></section>
       ${renderFaq()}
