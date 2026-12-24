@@ -53,6 +53,19 @@ const DELIVERY_EVENT_MAP: Record<string, string> = {
   "email.failed": "failed"
 };
 
+// Monotonic progression rank prevents out-of-order webhook retries from
+// downgrading e.g. `clicked` or `opened` back to `delivered`.
+const DELIVERY_RANK: Record<string, number> = {
+  "": 0,
+  delivery_delayed: 1,
+  delivered: 2,
+  opened: 3,
+  clicked: 4,
+  failed: 5,
+  bounced: 6,
+  complained: 7
+};
+
 const ACTIVITY_WORTHY = new Set(["bounced", "complained"]);
 
 Deno.serve(async request => {
@@ -129,12 +142,19 @@ Deno.serve(async request => {
 
   const { data: emailRow, error: fetchError } = await supabase
     .from("workspace_prospect_emails")
-    .select("id, prospect_id, subject, recipient_email")
+    .select("id, prospect_id, subject, recipient_email, delivery_status")
     .eq("provider_message_id", resendEmailId)
     .maybeSingle();
 
   if (fetchError || !emailRow) {
     return json({ ok: true, matched: false });
+  }
+
+  const currentStatus = String(emailRow.delivery_status || "");
+  const currentRank = DELIVERY_RANK[currentStatus] ?? 0;
+  const incomingRank = DELIVERY_RANK[deliveryStatus] ?? 0;
+  if (incomingRank < currentRank) {
+    return json({ ok: true, matched: true, skippedOutOfOrder: true, currentStatus, deliveryStatus });
   }
 
   const now = new Date().toISOString();
@@ -153,7 +173,7 @@ Deno.serve(async request => {
     return json({ ok: false, error: updateError.message }, 500);
   }
 
-  if (ACTIVITY_WORTHY.has(deliveryStatus)) {
+  if (ACTIVITY_WORTHY.has(deliveryStatus) && currentStatus !== deliveryStatus) {
     const label = deliveryStatus === "bounced" ? "Correo rebotado" : "Correo marcado como spam";
     await supabase.from("workspace_prospect_activities").insert({
       prospect_id: emailRow.prospect_id,
