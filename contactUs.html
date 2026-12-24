@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,7 +14,7 @@
     })();
   </script>
 
-<title>BCC Technologies</title>
+<title>Contacto - BCC Technologies</title>
     <!-- <link rel="stylesheet" href="css/layout.css"> -->
     <link rel="stylesheet" href="css/00-tokens.css">
     <link rel="stylesheet" href="css/01-base.css">
@@ -118,16 +118,19 @@
                         <form
                             action="https://formspree.io/f/xleqdrag"
                             method="POST"
+                            data-contact-endpoint="https://bglkyqiqzrcwegpjrucc.supabase.co/functions/v1/submit-contact-form"
                         >
-                            <input class="input name" type="text" name="user_name" placeholder="Su nombre">
-                            <input class="input email" type="text" name="user_email" placeholder="Su correo de contacto">
-                            <select class="input select" name="subject">
-                                <option disabled selected>¿De qué hablamos?</option>
+                            <input class="contact-honeypot" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+                            <input class="input name" type="text" name="user_name" autocomplete="name" placeholder="Su nombre" aria-label="Su nombre" required>
+                            <input class="input email" type="email" name="user_email" autocomplete="email" placeholder="Su correo de contacto" aria-label="Su correo de contacto" required>
+                            <select class="input select" name="subject" aria-label="Asunto">
+                                <option disabled>¿De qué hablamos?</option>
                                 <option selected>Sobre un nuevo proyecto</option>
                                 <option>Tengo unas preguntas</option>
                                 <option>Hagámoslo tomando un café</option>
                             </select>
-                            <textarea class="input message" name="message" placeholder="¿En qué podemos ayudarle?"></textarea>
+                            <textarea class="input message" name="message" placeholder="¿En qué podemos ayudarle?" aria-label="Mensaje" required></textarea>
+                            <div class="contact-status" role="status" aria-live="polite" hidden></div>
                             <input class="input submit" type="submit" value="Enviar mensaje">
                         </form>
                     </div>

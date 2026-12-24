@@ -21,18 +21,21 @@
   // Instruments are quoted, not licensed.
   const HARDWARE = new Set(["aquaspecter", "aquaspecter-inline"]);
 
+  const DEFAULT_CONTACT_ENDPOINT = "https://bglkyqiqzrcwegpjrucc.supabase.co/functions/v1/submit-contact-form";
+
   function init() {
+    const form = document.querySelector('form[data-contact-endpoint], form[action*="formspree.io"]');
+    if (!form) return;
+
+    const isEnglish = window.location.pathname.startsWith("/en/");
+    bindContactSubmission(form, isEnglish);
+
     const params = new URLSearchParams(window.location.search);
     const productKey = params.get("product") || "";
     const intent = params.get("intent") || "";
     const licenseType = params.get("license_type") || "";
     const planId = params.get("plan") || "";
     if (!productKey && !intent && !licenseType && !planId) return;
-
-    const form = document.querySelector('form[action*="formspree.io"]');
-    if (!form) return;
-
-    const isEnglish = window.location.pathname.startsWith("/en/");
     const product = PRODUCTS[productKey] || productKey.replace(/[._-]+/g, " ").trim();
     const licenseTypeLabel = LICENSE_TYPES[licenseType] || licenseType.replace(/[_-]+/g, " ").trim();
     const mapNanoPlan = productKey === "map-nano" ? window.BCCMapNanoPlans?.planById?.(planId) : null;
@@ -216,6 +219,105 @@
 
   function escapeHtml(value) {
     return String(value || "").replace(/[&<>"']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[character]));
+  }
+
+  function bindContactSubmission(form, isEnglish) {
+    if (form.dataset.bccContactBound === "true") return;
+    form.dataset.bccContactBound = "true";
+
+    const endpoint = (form.dataset.contactEndpoint || DEFAULT_CONTACT_ENDPOINT).trim();
+    const formLoadedAt = Date.now();
+    const submitBtn = form.querySelector('input[type="submit"], button[type="submit"]');
+    let statusEl = form.querySelector(".contact-status");
+    if (!statusEl) {
+      statusEl = document.createElement("div");
+      statusEl.className = "contact-status";
+      statusEl.setAttribute("role", "status");
+      statusEl.setAttribute("aria-live", "polite");
+      statusEl.hidden = true;
+      submitBtn?.before(statusEl);
+    }
+
+    const defaultSubmitLabel = submitBtn
+      ? (submitBtn.tagName === "INPUT" ? submitBtn.value : submitBtn.textContent)
+      : (isEnglish ? "Send message" : "Enviar mensaje");
+
+    function setSubmitBusy(busy) {
+      if (!submitBtn) return;
+      submitBtn.disabled = busy;
+      const label = busy
+        ? (isEnglish ? "Sending..." : "Enviando...")
+        : defaultSubmitLabel;
+      if (submitBtn.tagName === "INPUT") submitBtn.value = label;
+      else submitBtn.textContent = label;
+    }
+
+    function showStatus(kind, messageHtml) {
+      statusEl.hidden = false;
+      statusEl.className = `contact-status is-${kind}`;
+      statusEl.innerHTML = messageHtml;
+    }
+
+    form.addEventListener("submit", async event => {
+      if (!endpoint || typeof window.fetch !== "function") return;
+      event.preventDefault();
+
+      if (typeof form.reportValidity === "function" && !form.reportValidity()) {
+        return;
+      }
+
+      const formData = new FormData(form);
+      const payload = {
+        locale: isEnglish ? "en" : "es",
+        form_loaded_at: formLoadedAt
+      };
+      formData.forEach((value, key) => {
+        if (typeof value === "string") payload[key] = value.trim();
+      });
+
+      setSubmitBusy(true);
+      showStatus("loading", escapeHtml(isEnglish ? "Sending your message..." : "Enviando tu mensaje..."));
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || !data.ok) {
+          const errText = data.error || (
+            isEnglish
+              ? "We could not send your message right now. Please try again or email bcctechrd@gmail.com."
+              : "No pudimos enviar tu mensaje ahora mismo. Intenta de nuevo o escríbenos a bcctechrd@gmail.com."
+          );
+          showStatus(
+            "error",
+            `${escapeHtml(errText)} <a href="mailto:bcctechrd@gmail.com">bcctechrd@gmail.com</a>`
+          );
+          return;
+        }
+
+        const successMsg = data.message || (
+          isEnglish
+            ? "Message sent. We sent a confirmation to your email and will reply shortly."
+            : "Mensaje enviado. Te enviamos una confirmación a tu correo y te responderemos pronto."
+        );
+        showStatus("success", escapeHtml(successMsg));
+        form.reset();
+      } catch {
+        showStatus(
+          "error",
+          `${escapeHtml(
+            isEnglish
+              ? "Connection issue while sending your message. Please try again or write directly to"
+              : "Hubo un problema de conexión al enviar tu mensaje. Intenta de nuevo o escríbenos a"
+          )} <a href="mailto:bcctechrd@gmail.com">bcctechrd@gmail.com</a>.`
+        );
+      } finally {
+        setSubmitBusy(false);
+      }
+    });
   }
 
   function addHiddenField(form, name, value) {

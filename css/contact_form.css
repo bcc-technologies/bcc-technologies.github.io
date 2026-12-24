@@ -105,6 +105,60 @@ body {
   gap: 0 10px;
 }
 
+#form-content .contact-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#form-content .input:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+#form-content .input.submit {
+  cursor: pointer;
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+#form-content .input.submit:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  box-shadow: none;
+}
+
+#form-content .contact-status {
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  border: 1px solid color-mix(in oklab, var(--accent-ink) 35%, transparent);
+  background: color-mix(in oklab, var(--ink) 28%, transparent);
+  color: var(--accent-ink);
+}
+
+#form-content .contact-status.is-success {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(167, 243, 208, 0.7);
+}
+
+#form-content .contact-status.is-error {
+  background: rgba(239, 68, 68, 0.24);
+  border-color: rgba(254, 202, 202, 0.75);
+}
+
+#form-content .contact-status a {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
 @media (max-width: 560px){
   #form-content .map-nano-contact-fields{ grid-template-columns: 1fr; }
 }

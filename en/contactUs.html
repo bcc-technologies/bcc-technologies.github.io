@@ -99,10 +99,10 @@
 <section class="about">
     <div class="contact-container">
         <div class="about-container">
-            <h2>Métodos de contacto</h2>
-            <p>Correo electrónico: <a href="mailto:bcctechrd@gmail.com">bcctechrd@gmail.com</a></p>
-            <p>Celular: <a href="tel:+18095193767">+1 (809) 519-3767</a></p>
-            <p>Dirección: Avenida Benigno Filomeno de Rojas #15, Santo Domingo, República Dominicana</p>
+            <h2>Contact methods</h2>
+            <p>Email: <a href="mailto:bcctechrd@gmail.com">bcctechrd@gmail.com</a></p>
+            <p>Phone: <a href="tel:+18095193767">+1 (809) 519-3767</a></p>
+            <p>Address: Avenida Benigno Filomeno de Rojas #15, Santo Domingo, Dominican Republic</p>
         </div>
         <div class="form-container">
             <!-- Formulario de contacto -->
@@ -112,22 +112,25 @@
                     <span id="form-close" class="icon fa fa-close"></span>
                     <div id="form-content">
                         <div id="form-head">
-                            <h1 class="pre">Póngase en contacto</h1>
+                            <h1 class="pre">Get in touch</h1>
                             <p class="pre" style="color: #e9e9e9;">We're here to help</p>
                         </div>
                         <form
                             action="https://formspree.io/f/xleqdrag"
                             method="POST"
+                            data-contact-endpoint="https://bglkyqiqzrcwegpjrucc.supabase.co/functions/v1/submit-contact-form"
                         >
-                            <input class="input name" type="text" name="user_name" placeholder="Your name">
-                            <input class="input email" type="text" name="user_email" placeholder="Your email">
-                            <select class="input select" name="subject">
-                                <option disabled selected>¿De qué hablamos-</option>
+                            <input class="contact-honeypot" type="text" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+                            <input class="input name" type="text" name="user_name" autocomplete="name" placeholder="Your name" aria-label="Your name" required>
+                            <input class="input email" type="email" name="user_email" autocomplete="email" placeholder="Your email" aria-label="Your email" required>
+                            <select class="input select" name="subject" aria-label="Subject">
+                                <option disabled>What can we talk about?</option>
                                 <option selected>About a new project</option>
                                 <option>I have some questions</option>
-                                <option>Hagámoslo tomando un café</option>
+                                <option>Let's talk over coffee</option>
                             </select>
-                            <textarea class="input message" name="message" placeholder="¿En qué podemos ayudarle-"></textarea>
+                            <textarea class="input message" name="message" placeholder="How can we help you?" aria-label="Message" required></textarea>
+                            <div class="contact-status" role="status" aria-live="polite" hidden></div>
                             <input class="input submit" type="submit" value="Send message">
                         </form>
                     </div>
