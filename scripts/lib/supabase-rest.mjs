@@ -30,11 +30,12 @@ export async function supabaseRestFetch(baseUrl, serviceKey, pathname, {
   prefer,
   knownSecrets = [serviceKey]
 } = {}) {
+  const isOpaqueSecretKey = String(serviceKey || "").startsWith("sb_");
   const response = await fetch(supabaseRestUrl(baseUrl, pathname, params), {
     method,
     headers: {
       apikey: serviceKey,
-      Authorization: `Bearer ${serviceKey}`,
+      ...(isOpaqueSecretKey ? {} : { Authorization: `Bearer ${serviceKey}` }),
       Accept: "application/json",
       ...(prefer ? { Prefer: prefer } : {}),
       ...(body ? { "Content-Type": "application/json" } : {})

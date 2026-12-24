@@ -25,11 +25,23 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
+function formatFromHeader(name: string, email: string) {
+  const cleanEmail = String(email || "").trim();
+  if (cleanEmail.includes("<")) return cleanEmail;
+  const cleanName = String(name || "BCC Technologies").trim();
+  return cleanName ? `${cleanName} <${cleanEmail}>` : cleanEmail;
+}
+
 function bodyToHtml(body: string) {
-  return String(body || "")
+  const paragraphs = String(body || "")
     .split(/\n{2,}/)
-    .map(block => `<p>${escapeHtml(block).replaceAll("\n", "<br>")}</p>`)
+    .map(block => `<p style="margin:0 0 14px;line-height:1.6;">${escapeHtml(block).replaceAll("\n", "<br>")}</p>`)
     .join("");
+  return `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;color:#111827;max-width:620px;margin:0 auto;padding:8px 0;">
+${paragraphs}
+<hr style="border:none;border-top:1px solid #e5e7eb;margin:24px 0 12px;">
+<p style="margin:0;font-size:12px;color:#6b7280;">BCC Technologies · <a href="https://bcctechnologies.com.do" style="color:#0284c7;text-decoration:none;">bcctechnologies.com.do</a></p>
+</div>`;
 }
 
 function publicProspectEmail(email: Record<string, unknown>) {
@@ -158,17 +170,23 @@ Deno.serve(async request => {
     return json({ ok: false, error: "Este correo ya fue enviado." }, 409);
   }
 
+  const recipientEmail = String(emailRow.recipient_email || "").trim();
+  if (!recipientEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail)) {
+    return json({ ok: false, error: "El correo destinatario no tiene un formato valido." }, 400);
+  }
+
   const attachments = normalizeAttachments(emailRow.attachments);
   const resendResponse = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${resendApiKey}`,
       "Content-Type": "application/json",
-      Accept: "application/json"
+      Accept: "application/json",
+      "Idempotency-Key": `prospect-email-${emailId}`
     },
     body: JSON.stringify({
-      from: `${resendFromName} <${resendFromEmail}>`,
-      to: [String(emailRow.recipient_email || "").trim()],
+      from: formatFromHeader(resendFromName, resendFromEmail),
+      to: [recipientEmail],
       ...(resendReplyToEmail ? { reply_to: resendReplyToEmail } : {}),
       subject: String(emailRow.subject || "").trim(),
       html: bodyToHtml(String(emailRow.body || "")),
