@@ -159,11 +159,22 @@
         global: "BCCWorkspaceDominicanIntelligence"
       },
       {
+        id: "financial-intelligence",
+        views: ["financial-intelligence"],
+        styles: [
+          "css/workspace/features/intelligence.css",
+          "css/workspace/features/financial-intelligence.css"
+        ],
+        permission: "department:manage",
+        scripts: ["js/workspace/financial-intelligence.js"],
+        selector: "[data-financial-intelligence-workspace]",
+        global: "BCCWorkspaceFinancialIntelligence"
+      },
+      {
         id: "intelligence-static",
         views: [
           "business-radar",
           "performance-intelligence",
-          "financial-intelligence",
           "bureaucracy-intelligence",
           "marketing-intelligence"
         ],
